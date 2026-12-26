@@ -66,9 +66,9 @@ Pick an icon.
 Pick an effect.
 
 ```tsx
-<Conversion labels={labels} effect="blur" />  // slides, fades and blurs
-<Conversion labels={labels} effect="slide" /> // only slides
-<Conversion labels={labels} effect="fade" />  // stays in place and fades
+<Conversion labels={labels} effect="blur" />  // slides out of focus and back in
+<Conversion labels={labels} effect="slide" /> // rolls past like a reel
+<Conversion labels={labels} effect="fade" />  // fades out and in without moving
 ```
 
 Use it in bigger text. The font size comes from the text around it, so you only raise the row height.

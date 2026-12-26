@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Conversion } from "react-conversion";
 
 import Demo from "./demo";
@@ -106,24 +107,33 @@ export default function Playground() {
   const [effect, setEffect] = useState<(typeof EFFECTS)[number]>("blur");
   const [bold, setBold] = useState(false);
   const [italic, setItalic] = useState(false);
+  const demoRef = useRef<HTMLDivElement>(null);
+
+  // Switch the effect first, then click the demo so you see it right away.
+  function playEffect(next: (typeof EFFECTS)[number]) {
+    flushSync(() => setEffect(next));
+    demoRef.current?.querySelector("button")?.click();
+  }
 
   return (
     <div className="flex flex-col gap-4">
-      <Demo>
-        Back in{" "}
-        <Conversion
-          labels={["1 hour", "60 minutes", "3,600 seconds"]}
-          rowHeight={40}
-          icon={icon === "custom" ? <span>✦</span> : icon}
-          effect={effect}
-          bold={bold}
-          italic={italic}
-        />
-      </Demo>
+      <div ref={demoRef}>
+        <Demo>
+          Back in{" "}
+          <Conversion
+            labels={["1 hour", "60 minutes", "3,600 seconds"]}
+            rowHeight={40}
+            icon={icon === "custom" ? <span>✦</span> : icon}
+            effect={effect}
+            bold={bold}
+            italic={italic}
+          />
+        </Demo>
+      </div>
 
       <div className="flex flex-col gap-1.5">
         <Tabs label="Icon" options={ICONS} value={icon} onChange={setIcon} />
-        <Tabs label="Effect" options={EFFECTS} value={effect} onChange={setEffect} />
+        <Tabs label="Effect" options={EFFECTS} value={effect} onChange={playEffect} />
         <Row label="Text">
           <Toggle label="bold" on={bold} onChange={setBold} />
           <Toggle label="italic" on={italic} onChange={setItalic} />

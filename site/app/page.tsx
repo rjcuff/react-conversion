@@ -9,7 +9,7 @@ import ThemeToggle from "@/components/theme-toggle";
 const PROPS = [
   ["labels", "The text to move through, in order. This is the only one you need."],
   ["icon", "What sits above the text. Use arrow, chevron, none or your own element."],
-  ["effect", "How the text changes. Use blur, slide or fade."],
+  ["effect", "How the text changes. Blur goes out of focus and back, slide rolls past like a reel, and fade stays in place."],
   ["bold", "Makes the text bold."],
   ["italic", "Makes the text italic."],
   ["rowHeight", "The height of one row in pixels. It starts at 24, so raise it for bigger text."],
@@ -80,7 +80,7 @@ import "react-conversion/styles.css";
       </Section>
 
       <Section title="Try it">
-        <p>Change the icon, the effect and the text, then click it.</p>
+        <p>Change the icon, the effect and the text. Each effect plays when you pick it.</p>
         <Playground />
       </Section>
 

@@ -104,37 +104,52 @@
   transition: transform var(--conversion-duration) var(--conversion-slide-ease);
 }
 
-/* A row leaves in a third of the time it takes to arrive, so the old word is
-   gone before the strip carries it to the top edge. */
+/* Blur, the default: the old word melts away as it leaves, and the new one
+   comes into focus after it lands. The old one goes fast, so it is gone before
+   the strip carries it to the top edge. */
 .conversion-row {
   position: absolute;
   left: 0;
   opacity: 0;
-  filter: blur(2px);
+  filter: blur(0.25em);
   transition:
     opacity calc(var(--conversion-duration) / 3) var(--conversion-ease),
-    filter calc(var(--conversion-duration) / 3) var(--conversion-ease);
+    filter calc(var(--conversion-duration) / 3) ease-out;
 }
 
 .conversion-row[data-active="true"] {
   opacity: 1;
-  filter: none;
-  transition-duration: var(--conversion-duration);
+  filter: blur(0);
+  transition:
+    opacity var(--conversion-duration) var(--conversion-ease),
+    filter calc(var(--conversion-duration) * 1.5) ease-out;
 }
 
-/* Slide: the rows stay solid and only the strip moves. */
+/* Slide: solid words roll past like a reel, slow enough to see both. */
+.conversion[data-effect="slide"] .conversion-strip {
+  transition-duration: calc(var(--conversion-duration) * 1.5);
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
 .conversion[data-effect="slide"] .conversion-row {
   opacity: 1;
   filter: none;
+  transition: none;
 }
 
-/* Fade: the strip jumps into place and the labels cross over. */
+/* Fade: nothing moves. The old word fades out, then the new one fades in. */
 .conversion[data-effect="fade"] .conversion-strip {
   transition: none;
 }
 
 .conversion[data-effect="fade"] .conversion-row {
   filter: none;
+  transition: opacity calc(var(--conversion-duration) / 2) ease-out;
+}
+
+.conversion[data-effect="fade"] .conversion-row[data-active="true"] {
+  transition: opacity var(--conversion-duration) ease-out
+    calc(var(--conversion-duration) / 2);
 }
 
 /* Touch screens keep :hover on after a tap, so only use it with a mouse. */
@@ -153,8 +168,8 @@
 @media (prefers-reduced-motion: reduce) {
   .conversion,
   .conversion-icon,
-  .conversion-window,
-  .conversion-strip {
+  .conversion[data-effect] .conversion-window,
+  .conversion[data-effect] .conversion-strip {
     transition: none;
   }
 
@@ -166,7 +181,7 @@
     transform: translateX(-50%);
   }
 
-  .conversion-row {
+  .conversion .conversion-row {
     filter: none;
     transition-property: opacity;
   }

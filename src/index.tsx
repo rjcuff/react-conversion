@@ -22,7 +22,8 @@ export type ConversionProps = Omit<
   icon?: "arrow" | "chevron" | "none" | ReactElement;
   /**
    * How one label becomes the next.
-   * "blur" slides and blurs, "slide" only slides, "fade" stays in place.
+   * "blur" slides out of focus and back in, "slide" rolls past like a reel,
+   * and "fade" fades out and in without moving.
    */
   effect?: "blur" | "slide" | "fade";
   bold?: boolean;
