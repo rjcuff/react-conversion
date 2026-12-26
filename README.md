@@ -56,6 +56,7 @@ The colors come from the text around it, so it works on light and dark pages. Ch
   --convert-text-radius: 0.25em;
   --convert-text-duration: 300ms;
   --convert-text-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --convert-text-slide-ease: cubic-bezier(0.32, 0.72, 0, 1);
 }
 ```
 

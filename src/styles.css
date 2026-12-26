@@ -5,6 +5,7 @@
   --convert-text-radius: 0.25em;
   --convert-text-duration: 300ms;
   --convert-text-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --convert-text-slide-ease: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* In a layer so text classes you pass in className, like italic, win. */
@@ -77,6 +78,8 @@
   display: block;
   height: var(--row-height);
   overflow: hidden;
+  /* Soft top and bottom edges, so a moving word is never cut by a hard line. */
+  mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
   transition: width var(--convert-text-duration) var(--convert-text-ease);
 }
 
@@ -96,18 +99,19 @@
 .convert-text-strip {
   position: absolute;
   inset: 0;
-  transition: transform var(--convert-text-duration) var(--convert-text-ease);
+  transition: transform var(--convert-text-duration) var(--convert-text-slide-ease);
 }
 
-/* A row leaves in half the time it takes to arrive. */
+/* A row leaves in a third of the time it takes to arrive, so the old word is
+   gone before the strip carries it to the top edge. */
 .convert-text-row {
   position: absolute;
   left: 0;
   opacity: 0;
   filter: blur(2px);
   transition:
-    opacity calc(var(--convert-text-duration) / 2) var(--convert-text-ease),
-    filter calc(var(--convert-text-duration) / 2) var(--convert-text-ease);
+    opacity calc(var(--convert-text-duration) / 3) var(--convert-text-ease),
+    filter calc(var(--convert-text-duration) / 3) var(--convert-text-ease);
 }
 
 .convert-text-row[data-active="true"] {
