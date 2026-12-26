@@ -58,8 +58,10 @@
   pointer-events: none;
   transform: translateX(-50%);
   transition:
-    transform 200ms var(--convert-text-ease),
-    opacity 200ms var(--convert-text-ease);
+    transform 250ms ease,
+    opacity 250ms ease;
+  /* Its own layer, so Safari moves it smoothly and not one pixel at a time. */
+  will-change: transform;
 }
 
 .convert-text-icon > svg {
@@ -143,7 +145,7 @@
 
   .convert-text:hover:not(:disabled) .convert-text-icon {
     opacity: 0.85;
-    transform: translate(-50%, -2px);
+    transform: translate(-50%, -0.25em);
   }
 }
 
