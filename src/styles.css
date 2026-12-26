@@ -1,0 +1,139 @@
+/* Override any of these on .convert-text, or on a parent. */
+:where(:root) {
+  --convert-text-background: color-mix(in srgb, currentColor 10%, transparent);
+  --convert-text-background-hover: color-mix(in srgb, currentColor 14%, transparent);
+  --convert-text-radius: 4px;
+  --convert-text-duration: 300ms;
+  --convert-text-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.convert-text {
+  position: relative;
+  display: inline-block;
+  margin: -2px 0;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: var(--convert-text-radius);
+  background: var(--convert-text-background);
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  vertical-align: bottom;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 150ms ease-out,
+    background-color 150ms ease-out;
+}
+
+.convert-text:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.convert-text:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.convert-text:disabled {
+  cursor: default;
+}
+
+.convert-text-arrow {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-bottom: 2px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.6;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition:
+    transform 200ms var(--convert-text-ease),
+    opacity 200ms var(--convert-text-ease);
+}
+
+.convert-text-window {
+  position: relative;
+  display: block;
+  height: var(--row-height);
+  overflow: hidden;
+  transition: width var(--convert-text-duration) var(--convert-text-ease);
+}
+
+.convert-text-sizer,
+.convert-text-row {
+  height: var(--row-height);
+  line-height: var(--row-height);
+  white-space: nowrap;
+}
+
+.convert-text-sizer {
+  display: block;
+  width: max-content;
+  visibility: hidden;
+}
+
+.convert-text-strip {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--convert-text-duration) var(--convert-text-ease);
+}
+
+/* A row leaves in half the time it takes to arrive. */
+.convert-text-row {
+  position: absolute;
+  left: 0;
+  opacity: 0;
+  filter: blur(2px);
+  transition:
+    opacity calc(var(--convert-text-duration) / 2) var(--convert-text-ease),
+    filter calc(var(--convert-text-duration) / 2) var(--convert-text-ease);
+}
+
+.convert-text-row[data-active="true"] {
+  opacity: 1;
+  filter: none;
+  transition-duration: var(--convert-text-duration);
+}
+
+/* Touch screens keep :hover on after a tap, so only use it with a mouse. */
+@media (hover: hover) {
+  .convert-text:hover:not(:disabled) {
+    background: var(--convert-text-background-hover);
+  }
+
+  .convert-text:hover:not(:disabled) .convert-text-arrow {
+    opacity: 0.85;
+    transform: translate(-50%, -2px);
+  }
+}
+
+/* Nothing moves. The new label still fades in. */
+@media (prefers-reduced-motion: reduce) {
+  .convert-text,
+  .convert-text-arrow,
+  .convert-text-window,
+  .convert-text-strip {
+    transition: none;
+  }
+
+  .convert-text:active:not(:disabled) {
+    transform: none;
+  }
+
+  .convert-text:hover:not(:disabled) .convert-text-arrow {
+    transform: translateX(-50%);
+  }
+
+  .convert-text-row {
+    filter: none;
+    transition-property: opacity;
+  }
+}
