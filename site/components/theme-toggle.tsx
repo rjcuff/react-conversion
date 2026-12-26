@@ -15,7 +15,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label="Toggle dark mode"
-      className="-mr-2 grid size-9 cursor-pointer place-items-center rounded-full text-muted transition-colors duration-150 hover:text-ink"
+      className="relative -mr-2 grid size-9 cursor-pointer place-items-center rounded-full text-muted after:absolute after:-inset-1 transition-colors duration-150 hover:text-ink"
     >
       <svg viewBox="0 0 24 24" className="size-4" aria-hidden="true">
         <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />

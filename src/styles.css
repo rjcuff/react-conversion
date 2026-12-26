@@ -29,8 +29,8 @@
   cursor: pointer;
   user-select: none;
   transition:
-    transform 150ms ease-out,
-    background-color 150ms ease-out;
+    transform 150ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    background-color 150ms ease;
 }
 
 .conversion:active:not(:disabled) {
@@ -58,10 +58,8 @@
   pointer-events: none;
   transform: translateX(-50%);
   transition:
-    transform 250ms ease,
-    opacity 250ms ease;
-  /* Its own layer, so Safari moves it smoothly and not one pixel at a time. */
-  will-change: transform;
+    transform 200ms ease,
+    opacity 200ms ease;
 }
 
 .conversion-icon > svg {
@@ -82,6 +80,8 @@
   overflow: hidden;
   /* Soft top and bottom edges, so a moving word is never cut by a hard line. */
   mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+  /* Width costs more to animate than transform, but it has to be width here.
+     The words after the button need to move along with it. */
   transition: width var(--conversion-duration) var(--conversion-ease);
 }
 
@@ -104,8 +104,10 @@
   transition: transform var(--conversion-duration) var(--conversion-slide-ease);
 }
 
+/* Every effect is done in one --conversion-duration. */
+
 /* Blur, the default: the old word melts away as it leaves, and the new one
-   comes into focus after it lands. The old one goes fast, so it is gone before
+   comes into focus as it lands. The old one goes fast, so it is gone before
    the strip carries it to the top edge. */
 .conversion-row {
   position: absolute;
@@ -119,15 +121,15 @@
 
 .conversion-row[data-active="true"] {
   opacity: 1;
-  filter: blur(0);
+  filter: none;
   transition:
     opacity var(--conversion-duration) var(--conversion-ease),
-    filter calc(var(--conversion-duration) * 1.5) ease-out;
+    filter var(--conversion-duration) ease-out;
 }
 
-/* Slide: solid words roll past like a reel, slow enough to see both. */
+/* Slide: solid words roll past like a reel. The curve is more even, so you
+   can follow both words. */
 .conversion[data-effect="slide"] .conversion-strip {
-  transition-duration: calc(var(--conversion-duration) * 1.5);
   transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
@@ -144,16 +146,16 @@
 
 .conversion[data-effect="fade"] .conversion-row {
   filter: none;
-  transition: opacity calc(var(--conversion-duration) / 2) ease-out;
+  transition: opacity calc(var(--conversion-duration) / 3) ease;
 }
 
 .conversion[data-effect="fade"] .conversion-row[data-active="true"] {
-  transition: opacity var(--conversion-duration) ease-out
-    calc(var(--conversion-duration) / 2);
+  transition: opacity calc(var(--conversion-duration) / 1.5) ease
+    calc(var(--conversion-duration) / 3);
 }
 
 /* Touch screens keep :hover on after a tap, so only use it with a mouse. */
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .conversion:hover:not(:disabled) {
     background: var(--conversion-background-hover);
   }
@@ -164,13 +166,15 @@
   }
 }
 
-/* Nothing moves. The new label still fades in. */
+/* Reduced motion means gentler, not off. Nothing moves, but colors still ease
+   and every effect becomes a simple fade. */
 @media (prefers-reduced-motion: reduce) {
-  .conversion,
-  .conversion-icon,
-  .conversion[data-effect] .conversion-window,
-  .conversion[data-effect] .conversion-strip {
-    transition: none;
+  .conversion {
+    transition-property: background-color;
+  }
+
+  .conversion-icon {
+    transition-property: opacity;
   }
 
   .conversion:active:not(:disabled) {
@@ -181,8 +185,19 @@
     transform: translateX(-50%);
   }
 
-  .conversion .conversion-row {
+  .conversion[data-effect] .conversion-window,
+  .conversion[data-effect] .conversion-strip {
+    transition: none;
+  }
+
+  .conversion[data-effect] .conversion-row {
+    opacity: 0;
     filter: none;
-    transition-property: opacity;
+    transition: none;
+  }
+
+  .conversion[data-effect] .conversion-row[data-active="true"] {
+    opacity: 1;
+    transition: opacity 200ms ease;
   }
 }

@@ -31,7 +31,7 @@ export default function CopyInstall() {
       <button
         type="button"
         onClick={copy}
-        className="min-w-16 cursor-pointer rounded-[2px] px-2 py-1.5 text-[0.8125rem] text-muted transition-colors duration-150 hover:text-ink"
+        className="min-w-16 cursor-pointer rounded-[2px] px-2 py-1.5 text-[0.8125rem] text-muted transition-[color,scale] duration-150 hover:text-ink active:scale-[0.97] motion-reduce:active:scale-100 pointer-coarse:py-3"
       >
         <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
       </button>

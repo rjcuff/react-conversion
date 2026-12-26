@@ -11,10 +11,10 @@ const EFFECTS = ["blur", "slide", "fade"] as const;
 
 // Every option is 64px wide, so the highlight can move by index * 100%.
 const optionClass =
-  "relative w-16 cursor-pointer rounded-[2px] py-1 text-center text-[0.8125rem] text-muted transition-[color,scale] duration-150 ease-out hover:text-ink active:scale-[0.96] aria-pressed:text-ink motion-reduce:active:scale-100";
+  "relative w-16 cursor-pointer rounded-[2px] py-1 pointer-coarse:py-3 text-center text-[0.8125rem] text-muted transition-[color,scale] duration-150 ease-out hover:text-ink active:scale-[0.96] aria-pressed:text-ink motion-reduce:active:scale-100";
 
 const glide =
-  "duration-250 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none";
+  "duration-250 ease-[cubic-bezier(0.32,0.72,0,1)]";
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -42,7 +42,7 @@ function Tabs<T extends string>({
       <div className="relative flex">
         <span
           aria-hidden="true"
-          className={`absolute inset-y-0 left-0 w-16 rounded-[2px] bg-surface transition-transform ${glide}`}
+          className={`absolute inset-y-0 left-0 w-16 rounded-[2px] bg-surface transition-transform motion-reduce:transition-none ${glide}`}
           style={{ transform: `translateX(${options.indexOf(value) * 100}%)` }}
         />
         {options.map((option) => (
@@ -80,8 +80,8 @@ function Toggle({
     >
       <span
         aria-hidden="true"
-        className={`absolute inset-0 rounded-[2px] bg-surface transition-[opacity,scale] ${glide} ${
-          on ? "scale-100 opacity-100" : "scale-90 opacity-0"
+        className={`absolute inset-0 rounded-[2px] bg-surface transition-[opacity,scale] motion-reduce:transition-opacity ${glide} ${
+          on ? "scale-100 opacity-100" : "scale-95 opacity-0"
         }`}
       />
       <span className="relative">{label}</span>
@@ -93,8 +93,10 @@ function Toggle({
 function PropLine({ show, children }: { show: boolean; children: string }) {
   return (
     <span
-      className={`grid transition-[grid-template-rows,opacity,visibility] ${glide} ${
-        show ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
+      className={`grid transition-[grid-template-rows,opacity,visibility] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-[opacity,visibility] ${
+        show
+          ? "visible grid-rows-[1fr] opacity-100 duration-250"
+          : "invisible grid-rows-[0fr] opacity-0 duration-150"
       }`}
     >
       <span className="overflow-hidden">{`  ${children}`}</span>
@@ -140,8 +142,9 @@ export default function Playground() {
         </Row>
       </div>
 
-      {/* Only the props that are different from the defaults are open. */}
-      <pre className="overflow-x-auto rounded-[2px] bg-surface px-5 py-4 font-mono text-[0.8125rem] leading-[1.7]">
+      {/* Only the props that are different from the defaults are open. The box is
+          tall enough for all of them, so the page below never moves. */}
+      <pre className="min-h-48 overflow-x-auto rounded-[2px] bg-surface px-5 py-4 font-mono text-[0.8125rem] leading-[1.7]">
         <span className="block">{"<Conversion"}</span>
         <PropLine show>{"labels={labels}"}</PropLine>
         <PropLine show={icon !== "arrow"}>
