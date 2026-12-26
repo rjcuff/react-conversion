@@ -95,7 +95,7 @@ export default function Playground() {
       </div>
 
       <pre className="overflow-x-auto rounded-[2px] bg-surface px-5 py-4 font-mono text-[0.8125rem] leading-[1.7]">
-        {`<Conversion ${props.join(" ")} />`}
+        {`<Conversion\n  ${props.join("\n  ")}\n/>`}
       </pre>
     </div>
   );

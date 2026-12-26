@@ -69,7 +69,8 @@ import { Conversion } from "react-conversion";
 import "react-conversion/styles.css";
 
 <p>
-  The trail is <Conversion labels={["5 miles", "8 kilometers"]} /> long.
+  The trail is{" "}
+  <Conversion labels={["5 miles", "8 kilometers"]} /> long.
 </p>
 `}</Code>
         <p className="text-pretty">
