@@ -10,7 +10,7 @@ import {
   type ReactElement,
 } from "react";
 
-export type ConvertTextProps = Omit<
+export type ConversionProps = Omit<
   ComponentPropsWithoutRef<"button">,
   "children" | "type"
 > & {
@@ -36,7 +36,7 @@ const ICON_PATHS = {
   chevron: "M6 15l6-6 6 6",
 };
 
-export function ConvertText({
+export function Conversion({
   labels,
   rowHeight = 24,
   icon = "arrow",
@@ -48,7 +48,7 @@ export function ConvertText({
   className = "",
   style,
   ...buttonProps
-}: ConvertTextProps) {
+}: ConversionProps) {
   // Counts up forever. It never resets, so the strip never slides backward.
   const [index, setIndex] = useState(0);
   const [width, setWidth] = useState<number>();
@@ -86,7 +86,7 @@ export function ConvertText({
     <button
       {...buttonProps}
       type="button"
-      className={`convert-text ${className}`.trim()}
+      className={`conversion ${className}`.trim()}
       data-effect={effect}
       style={
         {
@@ -99,7 +99,7 @@ export function ConvertText({
       onClick={handleClick}
     >
       {icon !== "none" ? (
-        <span className="convert-text-icon" aria-hidden="true">
+        <span className="conversion-icon" aria-hidden="true">
           {typeof icon === "string" ? (
             <svg viewBox="0 0 24 24">
               <path d={ICON_PATHS[icon]} />
@@ -111,21 +111,21 @@ export function ConvertText({
       ) : null}
 
       {/* The window: one row tall, hides everything outside it. */}
-      <span className="convert-text-window" style={{ width }}>
+      <span className="conversion-window" style={{ width }}>
         {/* Invisible copy of the label. It gives the window its size. */}
-        <span ref={sizerRef} className="convert-text-sizer" aria-hidden="true">
+        <span ref={sizerRef} className="conversion-sizer" aria-hidden="true">
           {labelAt(index)}
         </span>
 
         {/* The strip: moves up one row per click. */}
         <span
-          className="convert-text-strip"
+          className="conversion-strip"
           style={{ transform: `translateY(${index * -rowHeight}px)` }}
         >
           {rows.map((i) => (
             <span
               key={i}
-              className="convert-text-row"
+              className="conversion-row"
               data-active={i === index}
               aria-hidden={i !== index}
               // For a fade, every row sits in the same spot and they cross over.

@@ -1,30 +1,30 @@
-/* Override any of these on .convert-text, or on a parent. */
+/* Override any of these on .conversion, or on a parent. */
 :where(:root) {
-  --convert-text-background: color-mix(in srgb, currentColor 10%, transparent);
-  --convert-text-background-hover: color-mix(in srgb, currentColor 14%, transparent);
-  --convert-text-radius: 0.25em;
-  --convert-text-duration: 300ms;
-  --convert-text-ease: cubic-bezier(0.23, 1, 0.32, 1);
-  --convert-text-slide-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --conversion-background: color-mix(in srgb, currentColor 10%, transparent);
+  --conversion-background-hover: color-mix(in srgb, currentColor 14%, transparent);
+  --conversion-radius: 0.25em;
+  --conversion-duration: 300ms;
+  --conversion-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --conversion-slide-ease: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* In a layer so text classes you pass in className, like italic, win. */
 @layer base {
-  .convert-text {
+  .conversion {
     color: inherit;
     font: inherit;
     letter-spacing: inherit;
   }
 }
 
-.convert-text {
+.conversion {
   position: relative;
   display: inline-block;
   margin: -0.125em 0;
   padding: 0.125em 0.375em;
   border: 0;
-  border-radius: var(--convert-text-radius);
-  background: var(--convert-text-background);
+  border-radius: var(--conversion-radius);
+  background: var(--conversion-background);
   vertical-align: bottom;
   cursor: pointer;
   user-select: none;
@@ -33,20 +33,20 @@
     background-color 150ms ease-out;
 }
 
-.convert-text:active:not(:disabled) {
+.conversion:active:not(:disabled) {
   transform: scale(0.97);
 }
 
-.convert-text:focus-visible {
+.conversion:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
 
-.convert-text:disabled {
+.conversion:disabled {
   cursor: default;
 }
 
-.convert-text-icon {
+.conversion-icon {
   position: absolute;
   bottom: 100%;
   left: 50%;
@@ -64,7 +64,7 @@
   will-change: transform;
 }
 
-.convert-text-icon > svg {
+.conversion-icon > svg {
   display: block;
   width: 0.9em;
   height: 0.9em;
@@ -75,98 +75,98 @@
   stroke-linejoin: round;
 }
 
-.convert-text-window {
+.conversion-window {
   position: relative;
   display: block;
   height: var(--row-height);
   overflow: hidden;
   /* Soft top and bottom edges, so a moving word is never cut by a hard line. */
   mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
-  transition: width var(--convert-text-duration) var(--convert-text-ease);
+  transition: width var(--conversion-duration) var(--conversion-ease);
 }
 
-.convert-text-sizer,
-.convert-text-row {
+.conversion-sizer,
+.conversion-row {
   height: var(--row-height);
   line-height: var(--row-height);
   white-space: nowrap;
 }
 
-.convert-text-sizer {
+.conversion-sizer {
   display: block;
   width: max-content;
   visibility: hidden;
 }
 
-.convert-text-strip {
+.conversion-strip {
   position: absolute;
   inset: 0;
-  transition: transform var(--convert-text-duration) var(--convert-text-slide-ease);
+  transition: transform var(--conversion-duration) var(--conversion-slide-ease);
 }
 
 /* A row leaves in a third of the time it takes to arrive, so the old word is
    gone before the strip carries it to the top edge. */
-.convert-text-row {
+.conversion-row {
   position: absolute;
   left: 0;
   opacity: 0;
   filter: blur(2px);
   transition:
-    opacity calc(var(--convert-text-duration) / 3) var(--convert-text-ease),
-    filter calc(var(--convert-text-duration) / 3) var(--convert-text-ease);
+    opacity calc(var(--conversion-duration) / 3) var(--conversion-ease),
+    filter calc(var(--conversion-duration) / 3) var(--conversion-ease);
 }
 
-.convert-text-row[data-active="true"] {
+.conversion-row[data-active="true"] {
   opacity: 1;
   filter: none;
-  transition-duration: var(--convert-text-duration);
+  transition-duration: var(--conversion-duration);
 }
 
 /* Slide: the rows stay solid and only the strip moves. */
-.convert-text[data-effect="slide"] .convert-text-row {
+.conversion[data-effect="slide"] .conversion-row {
   opacity: 1;
   filter: none;
 }
 
 /* Fade: the strip jumps into place and the labels cross over. */
-.convert-text[data-effect="fade"] .convert-text-strip {
+.conversion[data-effect="fade"] .conversion-strip {
   transition: none;
 }
 
-.convert-text[data-effect="fade"] .convert-text-row {
+.conversion[data-effect="fade"] .conversion-row {
   filter: none;
 }
 
 /* Touch screens keep :hover on after a tap, so only use it with a mouse. */
 @media (hover: hover) {
-  .convert-text:hover:not(:disabled) {
-    background: var(--convert-text-background-hover);
+  .conversion:hover:not(:disabled) {
+    background: var(--conversion-background-hover);
   }
 
-  .convert-text:hover:not(:disabled) .convert-text-icon {
+  .conversion:hover:not(:disabled) .conversion-icon {
     opacity: 0.85;
-    transform: translate(-50%, -0.25em);
+    transform: translate(-50%, -3px);
   }
 }
 
 /* Nothing moves. The new label still fades in. */
 @media (prefers-reduced-motion: reduce) {
-  .convert-text,
-  .convert-text-icon,
-  .convert-text-window,
-  .convert-text-strip {
+  .conversion,
+  .conversion-icon,
+  .conversion-window,
+  .conversion-strip {
     transition: none;
   }
 
-  .convert-text:active:not(:disabled) {
+  .conversion:active:not(:disabled) {
     transform: none;
   }
 
-  .convert-text:hover:not(:disabled) .convert-text-icon {
+  .conversion:hover:not(:disabled) .conversion-icon {
     transform: translateX(-50%);
   }
 
-  .convert-text-row {
+  .conversion-row {
     filter: none;
     transition-property: opacity;
   }

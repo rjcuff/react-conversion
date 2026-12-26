@@ -1,12 +1,13 @@
 {
-  "name": "react-convert-text",
+  "name": "react-conversion",
   "version": "0.1.0",
   "description": "Inline text that converts to the next label when you click it.",
   "keywords": [
     "react",
+    "conversion",
     "text",
     "animation",
-    "convert",
+    "inline",
     "units"
   ],
   "author": "Ryan Cuff (https://ryancuff.com)",
@@ -29,7 +30,8 @@
   "scripts": {
     "build": "tsc && cp src/styles.css dist/styles.css",
     "dev": "tsc --watch",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "site": "npm run dev --workspace site"
   },
   "peerDependencies": {
     "react": ">=18"
@@ -38,5 +40,13 @@
     "@types/react": "^19.3.4",
     "react": "^19.3.1",
     "typescript": "^5.9.3"
-  }
+  },
+  "homepage": "https://conversion.ryancuff.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rjcuff/react-conversion.git"
+  },
+  "workspaces": [
+    "site"
+  ]
 }
