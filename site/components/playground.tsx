@@ -8,10 +8,24 @@ import Demo from "./demo";
 const ICONS = ["arrow", "chevron", "custom", "none"] as const;
 const EFFECTS = ["blur", "slide", "fade"] as const;
 
+// Every option is 64px wide, so the highlight can move by index * 100%.
 const optionClass =
-  "cursor-pointer rounded-[2px] px-2.5 py-1 text-[0.8125rem] text-muted transition-colors duration-150 hover:text-ink aria-pressed:bg-surface aria-pressed:text-ink";
+  "relative w-16 cursor-pointer rounded-[2px] py-1 text-center text-[0.8125rem] text-muted transition-[color,scale] duration-150 ease-out hover:text-ink active:scale-[0.96] aria-pressed:text-ink motion-reduce:active:scale-100";
 
-function Options<T extends string>({
+const glide =
+  "duration-250 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none";
+
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div role="group" aria-label={label} className="flex items-center">
+      <span className="w-14 text-[0.8125rem] text-muted">{label}</span>
+      {children}
+    </div>
+  );
+}
+
+/** Pick one. The highlight glides to the option you click. */
+function Tabs<T extends string>({
   label,
   options,
   value,
@@ -23,20 +37,67 @@ function Options<T extends string>({
   onChange: (option: T) => void;
 }) {
   return (
-    <div role="group" aria-label={label} className="flex items-center gap-1">
-      <span className="w-14 text-[0.8125rem] text-muted">{label}</span>
-      {options.map((option) => (
-        <button
-          key={option}
-          type="button"
-          aria-pressed={option === value}
-          onClick={() => onChange(option)}
-          className={optionClass}
-        >
-          {option}
-        </button>
-      ))}
-    </div>
+    <Row label={label}>
+      <div className="relative flex">
+        <span
+          aria-hidden="true"
+          className={`absolute inset-y-0 left-0 w-16 rounded-[2px] bg-surface transition-transform ${glide}`}
+          style={{ transform: `translateX(${options.indexOf(value) * 100}%)` }}
+        />
+        {options.map((option) => (
+          <button
+            key={option}
+            type="button"
+            aria-pressed={option === value}
+            onClick={() => onChange(option)}
+            className={optionClass}
+          >
+            {option}
+          </button>
+        ))}
+      </div>
+    </Row>
+  );
+}
+
+/** On or off. The highlight grows in behind the word. */
+function Toggle({
+  label,
+  on,
+  onChange,
+}: {
+  label: string;
+  on: boolean;
+  onChange: (on: boolean) => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={on}
+      onClick={() => onChange(!on)}
+      className={optionClass}
+    >
+      <span
+        aria-hidden="true"
+        className={`absolute inset-0 rounded-[2px] bg-surface transition-[opacity,scale] ${glide} ${
+          on ? "scale-100 opacity-100" : "scale-90 opacity-0"
+        }`}
+      />
+      <span className="relative">{label}</span>
+    </button>
+  );
+}
+
+/** One line of code that opens when its prop is used and closes when it isn't. */
+function PropLine({ show, children }: { show: boolean; children: string }) {
+  return (
+    <span
+      className={`grid transition-[grid-template-rows,opacity,visibility] ${glide} ${
+        show ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"
+      }`}
+    >
+      <span className="overflow-hidden">{`  ${children}`}</span>
+    </span>
   );
 }
 
@@ -45,16 +106,6 @@ export default function Playground() {
   const [effect, setEffect] = useState<(typeof EFFECTS)[number]>("blur");
   const [bold, setBold] = useState(false);
   const [italic, setItalic] = useState(false);
-
-  // Only show the props that are different from the defaults.
-  const props = [
-    "labels={labels}",
-    icon === "custom" && "icon={<span>✦</span>}",
-    icon !== "custom" && icon !== "arrow" && `icon="${icon}"`,
-    effect !== "blur" && `effect="${effect}"`,
-    bold && "bold",
-    italic && "italic",
-  ].filter(Boolean);
 
   return (
     <div className="flex flex-col gap-4">
@@ -71,31 +122,25 @@ export default function Playground() {
       </Demo>
 
       <div className="flex flex-col gap-1.5">
-        <Options label="Icon" options={ICONS} value={icon} onChange={setIcon} />
-        <Options label="Effect" options={EFFECTS} value={effect} onChange={setEffect} />
-        <div role="group" aria-label="Text" className="flex items-center gap-1">
-          <span className="w-14 text-[0.8125rem] text-muted">Text</span>
-          <button
-            type="button"
-            aria-pressed={bold}
-            onClick={() => setBold(!bold)}
-            className={optionClass}
-          >
-            bold
-          </button>
-          <button
-            type="button"
-            aria-pressed={italic}
-            onClick={() => setItalic(!italic)}
-            className={optionClass}
-          >
-            italic
-          </button>
-        </div>
+        <Tabs label="Icon" options={ICONS} value={icon} onChange={setIcon} />
+        <Tabs label="Effect" options={EFFECTS} value={effect} onChange={setEffect} />
+        <Row label="Text">
+          <Toggle label="bold" on={bold} onChange={setBold} />
+          <Toggle label="italic" on={italic} onChange={setItalic} />
+        </Row>
       </div>
 
+      {/* Only the props that are different from the defaults are open. */}
       <pre className="overflow-x-auto rounded-[2px] bg-surface px-5 py-4 font-mono text-[0.8125rem] leading-[1.7]">
-        {`<Conversion\n  ${props.join("\n  ")}\n/>`}
+        <span className="block">{"<Conversion"}</span>
+        <PropLine show>{"labels={labels}"}</PropLine>
+        <PropLine show={icon !== "arrow"}>
+          {icon === "custom" ? "icon={<span>✦</span>}" : `icon="${icon}"`}
+        </PropLine>
+        <PropLine show={effect !== "blur"}>{`effect="${effect}"`}</PropLine>
+        <PropLine show={bold}>bold</PropLine>
+        <PropLine show={italic}>italic</PropLine>
+        <span className="block">{"/>"}</span>
       </pre>
     </div>
   );
