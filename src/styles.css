@@ -2,7 +2,7 @@
 :where(:root) {
   --convert-text-background: color-mix(in srgb, currentColor 10%, transparent);
   --convert-text-background-hover: color-mix(in srgb, currentColor 14%, transparent);
-  --convert-text-radius: 4px;
+  --convert-text-radius: 0.25em;
   --convert-text-duration: 300ms;
   --convert-text-ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -10,8 +10,8 @@
 .convert-text {
   position: relative;
   display: inline-block;
-  margin: -2px 0;
-  padding: 2px 6px;
+  margin: -0.125em 0;
+  padding: 0.125em 0.375em;
   border: 0;
   border-radius: var(--convert-text-radius);
   background: var(--convert-text-background);
@@ -39,24 +39,31 @@
   cursor: default;
 }
 
-.convert-text-arrow {
+.convert-text-icon {
   position: absolute;
   bottom: 100%;
   left: 50%;
-  width: 14px;
-  height: 14px;
   margin-bottom: 2px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  line-height: 1;
+  font-style: normal;
+  font-weight: 400;
   opacity: 0.6;
   pointer-events: none;
   transform: translateX(-50%);
   transition:
     transform 200ms var(--convert-text-ease),
     opacity 200ms var(--convert-text-ease);
+}
+
+.convert-text-icon > svg {
+  display: block;
+  width: 0.9em;
+  height: 0.9em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .convert-text-window {
@@ -103,13 +110,28 @@
   transition-duration: var(--convert-text-duration);
 }
 
+/* Slide: the rows stay solid and only the strip moves. */
+.convert-text[data-effect="slide"] .convert-text-row {
+  opacity: 1;
+  filter: none;
+}
+
+/* Fade: the strip jumps into place and the labels cross over. */
+.convert-text[data-effect="fade"] .convert-text-strip {
+  transition: none;
+}
+
+.convert-text[data-effect="fade"] .convert-text-row {
+  filter: none;
+}
+
 /* Touch screens keep :hover on after a tap, so only use it with a mouse. */
 @media (hover: hover) {
   .convert-text:hover:not(:disabled) {
     background: var(--convert-text-background-hover);
   }
 
-  .convert-text:hover:not(:disabled) .convert-text-arrow {
+  .convert-text:hover:not(:disabled) .convert-text-icon {
     opacity: 0.85;
     transform: translate(-50%, -2px);
   }
@@ -118,7 +140,7 @@
 /* Nothing moves. The new label still fades in. */
 @media (prefers-reduced-motion: reduce) {
   .convert-text,
-  .convert-text-arrow,
+  .convert-text-icon,
   .convert-text-window,
   .convert-text-strip {
     transition: none;
@@ -128,7 +150,7 @@
     transform: none;
   }
 
-  .convert-text:hover:not(:disabled) .convert-text-arrow {
+  .convert-text:hover:not(:disabled) .convert-text-icon {
     transform: translateX(-50%);
   }
 

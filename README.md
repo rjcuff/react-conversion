@@ -30,12 +30,22 @@ It does not do any math. You write the labels, and it moves between them.
 | --- | --- | --- | --- |
 | `labels` | `string[]` | required | The labels to move through, in order. Pass at least one. |
 | `rowHeight` | `number` | `24` | Height of one row in px. Match it to your line height. |
-| `showArrow` | `boolean` | `true` | Shows the arrow above the button. |
+| `icon` | `"arrow"`, `"chevron"`, `"none"` or an element | `"arrow"` | What sits above the button. |
+| `effect` | `"blur"`, `"slide"` or `"fade"` | `"blur"` | How one label becomes the next. |
+| `bold` | `boolean` | `false` | Makes the label bold. |
+| `italic` | `boolean` | `false` | Makes the label italic. |
 | `onLabelChange` | `(label: string) => void` | | Runs after each click with the new label. |
 
 Every other `<button>` prop works too, such as `className`, `disabled` and `aria-label`.
 
+```tsx
+<ConvertText labels={labels} icon="chevron" effect="slide" />
+<ConvertText labels={labels} icon={<span>✦</span>} bold italic />
+```
+
 ## Styling
+
+The font and size come from the text around it. For bigger text, raise `rowHeight` too.
 
 The colors come from the text around it, so it works on light and dark pages. Change it with CSS variables:
 
@@ -43,7 +53,7 @@ The colors come from the text around it, so it works on light and dark pages. Ch
 .convert-text {
   --convert-text-background: #e5e7eb;
   --convert-text-background-hover: #d1d5db;
-  --convert-text-radius: 4px;
+  --convert-text-radius: 0.25em;
   --convert-text-duration: 300ms;
   --convert-text-ease: cubic-bezier(0.23, 1, 0.32, 1);
 }

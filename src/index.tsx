@@ -7,6 +7,7 @@ import {
   type ComponentPropsWithoutRef,
   type CSSProperties,
   type MouseEvent,
+  type ReactElement,
 } from "react";
 
 export type ConvertTextProps = Omit<
@@ -17,16 +18,31 @@ export type ConvertTextProps = Omit<
   labels: readonly string[];
   /** Height of one row in px. Match it to the line height of your text. */
   rowHeight?: number;
-  /** Show the small arrow above the button. */
-  showArrow?: boolean;
+  /** What sits above the button. Pass your own element for a custom icon. */
+  icon?: "arrow" | "chevron" | "none" | ReactElement;
+  /**
+   * How one label becomes the next.
+   * "blur" slides and blurs, "slide" only slides, "fade" stays in place.
+   */
+  effect?: "blur" | "slide" | "fade";
+  bold?: boolean;
+  italic?: boolean;
   /** Runs after each click with the label that is now showing. */
   onLabelChange?: (label: string) => void;
+};
+
+const ICON_PATHS = {
+  arrow: "M12 19V5M5 12l7-7 7 7",
+  chevron: "M6 15l6-6 6 6",
 };
 
 export function ConvertText({
   labels,
   rowHeight = 24,
-  showArrow = true,
+  icon = "arrow",
+  effect = "blur",
+  bold = false,
+  italic = false,
   onLabelChange,
   onClick,
   className = "",
@@ -71,14 +87,27 @@ export function ConvertText({
       {...buttonProps}
       type="button"
       className={`convert-text ${className}`.trim()}
-      style={{ "--row-height": `${rowHeight}px`, ...style } as CSSProperties}
+      data-effect={effect}
+      style={
+        {
+          "--row-height": `${rowHeight}px`,
+          fontWeight: bold ? 700 : undefined,
+          fontStyle: italic ? "italic" : undefined,
+          ...style,
+        } as CSSProperties
+      }
       onClick={handleClick}
     >
-      {showArrow ? (
-        <svg className="convert-text-arrow" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 19V5" />
-          <path d="m5 12 7-7 7 7" />
-        </svg>
+      {icon !== "none" ? (
+        <span className="convert-text-icon" aria-hidden="true">
+          {typeof icon === "string" ? (
+            <svg viewBox="0 0 24 24">
+              <path d={ICON_PATHS[icon]} />
+            </svg>
+          ) : (
+            icon
+          )}
+        </span>
       ) : null}
 
       {/* The window: one row tall, hides everything outside it. */}
@@ -99,7 +128,8 @@ export function ConvertText({
               className="convert-text-row"
               data-active={i === index}
               aria-hidden={i !== index}
-              style={{ top: i * rowHeight }}
+              // For a fade, every row sits in the same spot and they cross over.
+              style={{ top: (effect === "fade" ? index : i) * rowHeight }}
             >
               {labelAt(i)}
             </span>
