@@ -7,6 +7,15 @@
   --convert-text-ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
+/* In a layer so text classes you pass in className, like italic, win. */
+@layer base {
+  .convert-text {
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+}
+
 .convert-text {
   position: relative;
   display: inline-block;
@@ -15,9 +24,6 @@
   border: 0;
   border-radius: var(--convert-text-radius);
   background: var(--convert-text-background);
-  color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
   vertical-align: bottom;
   cursor: pointer;
   user-select: none;

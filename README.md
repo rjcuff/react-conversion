@@ -45,7 +45,7 @@ Every other `<button>` prop works too, such as `className`, `disabled` and `aria
 
 ## Styling
 
-The font and size come from the text around it. For bigger text, raise `rowHeight` too.
+The font, size and color come from the text around it. Use `className` to change them, for example `className="italic text-blue-600"` with Tailwind. For bigger text, raise `rowHeight` too.
 
 The colors come from the text around it, so it works on light and dark pages. Change it with CSS variables:
 
