@@ -101,6 +101,9 @@
 .conversion-strip {
   position: absolute;
   inset: 0;
+  /* Keeps the strip on its own layer. Without it the browser redraws the text
+     when the slide ends, and the new word visibly jumps into place. */
+  will-change: transform;
   transition: transform var(--conversion-duration) var(--conversion-slide-ease);
 }
 
